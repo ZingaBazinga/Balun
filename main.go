@@ -14,10 +14,10 @@ func main() {
 }
 
 func handleServerInfo(w http.ResponseWriter, r *http.Request) {
-	bi, ok := debug.ReadBuildInfo()
-	if ok {
-		fmt.Fprintln(w, bi.String())
-	} else {
-		fmt.Fprintln(w, "Build info not available")
-	}
+	fmt.Fprintln(w, buildInfo.String())
 }
+
+var buildInfo *debug.BuildInfo = func() *debug.BuildInfo {
+	info, _ := debug.ReadBuildInfo()
+	return info
+}()
